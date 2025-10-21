@@ -12,10 +12,39 @@ Write a C program to print even numbers ranging from M to N (including M and N v
 7.	Continue the loop until you have iterated through all numbers from M to N.
 
 ## PROGRAM:
+#include <stdio.h>
+
+int main() {
+    int M, N;
+
+   
+    printf("Enter the starting value M: ");
+    scanf("%d", &M);
+
+    printf("Enter the ending value N: ");
+    scanf("%d", &N);
+
+    printf("Even numbers from %d to %d are:\n", M, N);
+
+   
+    for (int i = M; i <= N; i++) {
+        
+        if (i % 2 == 0) {
+            printf("%d ", i);
+        }
+    }
+
+    printf("\n");
+    return 0;
+}
+
+
+
 
 ## OUTPUT:
 
 
+<img width="657" height="754" alt="Screenshot 2025-10-21 110511" src="https://github.com/user-attachments/assets/0ea36a71-55a4-48e0-ba0d-2d64d0f0246b" />
 
 
 
@@ -45,11 +74,33 @@ Write a C program to print the given triangular pattern using loop.
 5.	Continue the loop until you have printed the entire triangular pattern.
 
 ## PROGRAM:
+#include <stdio.h>
+
+int main() {
+    int rows;
+
+   
+    printf("Enter the number of rows for the triangle: ");
+    scanf("%d", &rows);
+    
+    for (int i = 1; i <= rows; i++) {
+        
+        for (int j = 1; j <= i; j++) {
+            printf("* ");
+        }
+        
+        printf("\n");
+    }
+
+    return 0;
+}
+
 
 
 ## OUTPUT:
 
 
+<img width="673" height="669" alt="Screenshot 2025-10-21 110600" src="https://github.com/user-attachments/assets/03d9746e-2441-4307-9e77-ba93bd5ffe17" />
 
 
 
@@ -74,9 +125,39 @@ Write a C program to perform addition and subtraction of two numbers using funct
 4.	Call the addition and subtraction functions, passing the two numbers as arguments.
 
 ## PROGRAM:
+#include <stdio.h>
+
+
+void add(int a, int b) {
+    int result = a + b;
+    printf("Addition of %d and %d is: %d\n", a, b, result);
+}
+
+void subtract(int a, int b) {
+    int result = a - b;
+    printf("Subtraction of %d and %d is: %d\n", a, b, result);
+}
+
+int main() {
+    int num1, num2;
+
+    
+    printf("Enter first number: ");
+    scanf("%d", &num1);
+
+    printf("Enter second number: ");
+    scanf("%d", &num2);
+
+    
+    add(num1, num2);
+    subtract(num1, num2);
+
+    return 0;
+}
 
 
 ## OUTPUT:
+<img width="695" height="849" alt="Screenshot 2025-10-21 110613" src="https://github.com/user-attachments/assets/b728529e-788d-426f-8ce6-f79dcee0c715" />
 
 
 
@@ -107,9 +188,34 @@ Write a c program to find the sum of odd digits using for loop
 
 ## PROGRAM:
 
+#include <stdio.h>
+
+int main() {
+    int num, digit, sum = 0;
+
+    
+    printf("Enter an integer: ");
+    scanf("%d", &num);
+
+    
+    for (int temp = num; temp > 0; temp /= 10) {
+        digit = temp % 10; 
+
+        
+        if (digit % 2 != 0) {
+            sum += digit;
+        }
+    }
+
+    
+    printf("Sum of odd digits in %d is: %d\n", num, sum);
+
+    return 0;
+}
 
 ## OUTPUT:
 
+<img width="664" height="665" alt="Screenshot 2025-10-21 110623" src="https://github.com/user-attachments/assets/73c1bb89-7e75-4054-b3b4-549a4c6fb5c7" />
 
 
 
@@ -137,8 +243,37 @@ d.	After the loop, print the factorial value.
 
 ## PROGRAM:
 
+#include <stdio.h>
+
+
+void fact();
+
+int main() {
+    
+    fact();
+    return 0;
+}
+
+
+void fact() {
+    int i, N;
+    unsigned long long factorial = 1; 
+   
+    printf("Enter a positive integer: ");
+    scanf("%d", &N);
+    
+    if (N < 0) {
+        printf("Factorial is not defined for negative numbers.\n");
+        return;
+    }
+    for (i = 1; i <= N; i++) {
+        factorial *= i;
+    }
+    printf("Factorial of %d is: %llu\n", N, factorial);
+}
 
 ## OUTPUT:
+<img width="748" height="741" alt="Screenshot 2025-10-21 110634" src="https://github.com/user-attachments/assets/66744bf5-61e3-4e65-9783-8d6a439582e1" />
 
 ## RESULT:
 The program correctly computes the factorial of a given number using a separate function and displays the result.
